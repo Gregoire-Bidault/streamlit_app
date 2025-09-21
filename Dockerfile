@@ -1,19 +1,27 @@
+# Image de base
 FROM python:3.12.4-slim
 
+# Définir le répertoire de travail dans le conteneur
 WORKDIR /app
 
+# Installer les dépendances système nécessaires
 RUN apt-get update && apt-get install -y \
     build-essential \
     curl \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-RUN git clone https://gitlab.com/Gregzz/velib.git .
+# Copier les fichiers locaux dans le conteneur
+COPY . .
 
-RUN pip install -r requirements.txt
+# Installer les dépendances Python
+RUN pip install --no-cache-dir -r requirements.txt
 
+# Exposer le port de Streamlit
 EXPOSE 8501
 
-HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health
+# Healthcheck optionnel
+HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health || exit 1
 
-ENTRYPOINT ["streamlit", "run", "velib.py", "--server.port=8501", "--server.address=0.0.0.0"]
+# Lancer Streamlit
+ENTRYPOINT ["streamlit", "run", "velib_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
