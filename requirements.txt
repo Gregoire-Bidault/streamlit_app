@@ -4,7 +4,6 @@ matplotlib
 seaborn
 pyarrow
 scikit-learn
-folium
 jours_feries_france
 vacances_scolaires_france
 streamlit
