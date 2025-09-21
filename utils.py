@@ -104,7 +104,7 @@ def _merge_external_data(X : pd.DataFrame) -> pd.DataFrame:
     Returns:
         pd.DataFrame: The complete Dataframe
     """
-    external_conditions = pd.read_csv("data/external_data.csv")
+    external_conditions = pd.read_csv("data/external_data/external_data.csv")
     external_conditions["date"] = pd.to_datetime(external_conditions["date"])
 
     # Drop columns with more than 40% NaN values
@@ -133,6 +133,19 @@ def _merge_external_data(X : pd.DataFrame) -> pd.DataFrame:
     merged_conditions = pd.merge(X, filled_external_conditions, on="date", how="left")
 
     return merged_conditions
+
+def _column_rename(X : pd.DataFrame) -> pd.DataFrame:
+    """
+    Renames the weather-related columns
+
+    Args:
+        X (pd.DataFrame): The original Dataframe
+
+    Returns:
+        pd.DataFrame: The transformed Dataframe
+    """
+    external_conditions = X.rename(columns=column_name_mapping)
+    return external_conditions
 
 
 def _process_datetime_features(X:pd.DataFrame) -> pd.DataFrame:
@@ -351,16 +364,3 @@ def _confinement_and_couvre_feu(X : pd.DataFrame) -> pd.DataFrame:
         X.loc[in_couvre_feu_period & in_couvre_feu_hours, "couvre_feu"] = 1
 
     return X
-
-def _column_rename(X : pd.DataFrame) -> pd.DataFrame:
-    """
-    Renames the weather-related columns
-
-    Args:
-        X (pd.DataFrame): The original Dataframe
-
-    Returns:
-        pd.DataFrame: The transformed Dataframe
-    """
-    external_conditions = X.rename(columns=column_name_mapping)
-    return external_conditions

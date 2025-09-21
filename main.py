@@ -9,6 +9,7 @@ from utils import (
 )
 
 
+
 def get_and_process_data():
     data = pd.read_parquet("data/train.parquet")
     data = _merge_external_data(data)
@@ -22,3 +23,7 @@ def get_and_process_data():
     y = data["log_bike_count"]
 
     return data, X, y
+
+if __name__ == "__main__":
+    data, X, y = get_and_process_data()
+    data.to_parquet("data/processed_data.parquet")
