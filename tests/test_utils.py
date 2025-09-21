@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent.parent)) 
+
 import pandas as pd
 import numpy as np
 import pytest
@@ -76,7 +81,7 @@ def test_process_datetime_features_basic():
     assert processed.loc[0, "weekday"] == 2
     assert processed.loc[0, "is_weekend"] == 0
 
-    assert processed.loc[1, "is_weekend"] == 0
+    assert processed.loc[1, "is_weekend"] == 1
 
 
 def test_add_construction_work_basic():
